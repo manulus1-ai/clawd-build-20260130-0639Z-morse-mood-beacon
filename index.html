@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Morse Mood Beacon</title>
+  <meta name="description" content="Type a message. Turn it into Morse light + sound. Shareable, tiny, and oddly calming." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">MB</div>
+      <div>
+        <h1>Morse Mood Beacon</h1>
+        <p class="sub">Type a message → it becomes a light + sound beacon you can play, loop, and share.</p>
+      </div>
+    </div>
+
+    <div class="controls" role="group" aria-label="Beacon controls">
+      <label class="field">
+        <span>Message</span>
+        <input id="msg" maxlength="120" placeholder="e.g., drink water" autocomplete="off" />
+        <small class="hint">Letters, numbers, and a few symbols. Unknown characters are ignored.</small>
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span>Speed (WPM)</span>
+          <input id="wpm" type="range" min="5" max="30" value="16" />
+          <small class="hint"><span id="wpmLabel">16</span> WPM</small>
+        </label>
+
+        <label class="field">
+          <span>Tone</span>
+          <input id="freq" type="range" min="320" max="980" value="650" />
+          <small class="hint"><span id="freqLabel">650</span> Hz</small>
+        </label>
+
+        <label class="field">
+          <span>Loop</span>
+          <select id="loop">
+            <option value="off">Off</option>
+            <option value="on">On</option>
+          </select>
+          <small class="hint">Loops with a short gap.</small>
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="play" class="primary">Play</button>
+        <button id="stop" disabled>Stop</button>
+        <button id="copy" class="ghost">Copy link</button>
+        <button id="copyText" class="ghost">Copy Morse</button>
+      </div>
+
+      <details class="tips">
+        <summary>Quick tips</summary>
+        <ul>
+          <li><strong>Space</strong> toggles play/stop.</li>
+          <li>Try short mantras: “breathe”, “slow down”, “one step”.</li>
+          <li>Share link encodes your message + settings (no backend).</li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section class="panel">
+      <div class="topline">
+        <div>
+          <h2>Your beacon</h2>
+          <p class="hint">This page uses WebAudio for sound. If you hear nothing, click Play once to allow audio.</p>
+        </div>
+        <div class="status" aria-live="polite">
+          <div class="pill" id="statusPill">Idle</div>
+          <div class="time" id="timeHint">·</div>
+        </div>
+      </div>
+
+      <div class="beacon" id="beacon" aria-label="Beacon light" role="img">
+        <div class="beaconInner"></div>
+      </div>
+
+      <div class="morseWrap">
+        <div class="morseHead">
+          <h3>Morse</h3>
+          <div class="legend">
+            <span class="dot">·</span> dot &nbsp; <span class="dash">—</span> dash &nbsp; / word gap
+          </div>
+        </div>
+        <pre class="morse" id="morseOut">—</pre>
+      </div>
+
+      <footer class="footer">
+        <p>
+          Safety: keep volume low. Stop if it’s annoying. This is for vibes, not radio ops.
+        </p>
+      </footer>
+    </section>
+
+    <section class="panel side">
+      <h3>What is this?</h3>
+      <p>
+        Morse Mood Beacon turns your text into Morse timing, then plays it as a soft tone and a blinking light.
+        It’s weirdly good for reminders and micro-meditations.
+      </p>
+      <h3>How it works</h3>
+      <ul>
+        <li>One “dot” is the base unit; a dash is 3×.</li>
+        <li>Gaps: intra-symbol 1×, letter 3×, word 7×.</li>
+        <li>Speed is approximated from WPM using standard PARIS timing.</li>
+      </ul>
+
+      <div class="badge" id="noveltyBadge" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
